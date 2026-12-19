@@ -1,7 +1,13 @@
 package org.example;
 
-import java.util.ArrayList;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
+import java.util.ArrayList;
+@EqualsAndHashCode
+@Getter
+@Setter
 public class Course {
     private String courseId;
     private String courseName;
@@ -20,5 +26,46 @@ public class Course {
         this.department = department;
         this.assignments = new ArrayList<>();
         this.registeredStudents = new ArrayList<>();
+    }
+
+    /**
+     * checks if the sum of weights of all assignment of that course equals 100%
+     * @return a boolean value either true or false depending on the weight of assignments equal 100%
+     */
+    public boolean isAssignmentWeightValid() {
+        if (assignments == null || assignments.isEmpty()) {
+            return false;
+        }
+
+        double totalWeight = 0.0;
+        for (Assignment assignment : assignments) {
+            if (assignment != null) {
+                totalWeight += assignment.weight;
+            }
+        }
+
+        return Math.abs(totalWeight - 100.0) < 0.0001;
+    }
+
+    /**
+     * adds a student to the student list of the course, also add a new null element to each assignment of this course,
+     * and add a new null element for the finalScores
+     * @param student is part of the student class
+     * @return a boolean value to see if the student can register in the course
+     */
+    public boolean registerStudent(Student student) {
+        if (student == null || registeredStudents.contains(student)) {
+            return false;
+        }
+
+        registeredStudents.add(student);
+        for (Assignment assignment : assignments) {
+            if (assignment != null && assignment.scores != null) {
+                assignment.scores.add(null);
+            }
+        }
+
+        finalScores.add(null);
+        return true;
     }
 }

@@ -7,8 +7,8 @@ import java.util.Random;
 public class Assignment {
     private String assignmentId;
     private String assignmentName;
-    private double weight;
-    private List<Integer> scores;
+    public double weight;
+    public List<Integer> scores;
     private static int nextId = 1;
     private static Random random = new Random();
 
