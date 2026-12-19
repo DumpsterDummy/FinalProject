@@ -21,7 +21,7 @@ public class Course {
     public Course(String courseName, double credits, Department department) {
         String deptId = (department != null && department.getDepartmentId() != null) ? department.getDepartmentId() : "D00";
         this.courseId = String.format("C-%s-%02d", deptId, nextId++);
-        this.courseName = courseName;
+        this.courseName = Util.toTitleCase(courseName);
         this.credits = credits;
         this.department = department;
         this.assignments = new ArrayList<>();
