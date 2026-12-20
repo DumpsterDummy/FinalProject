@@ -6,7 +6,7 @@ import java.util.Random;
 
 public class Assignment {
     private String assignmentId;
-    private String assignmentName;
+    public String assignmentName;
     public double weight;
     public List<Integer> scores;
     private static int nextId = 1;

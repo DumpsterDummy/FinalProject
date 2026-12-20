@@ -68,4 +68,64 @@ public class Course {
         finalScores.add(null);
         return true;
     }
+
+    /**
+     * adds a new assignment and it always gives the boolean true
+     * @param assignmentName is the field being accessed from the assignment class
+     * @param weight is the double value
+     * @return true
+     */
+    public boolean addAssignment(String assignmentName, double weight) {
+        Assignment assignment = new Assignment();
+        assignment.weight = weight;
+        assignment.assignmentName = assignmentName;
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            if (assignment.scores != null) {
+                assignment.scores.add(null);
+            }
+        }
+
+        assignments.add(assignment);
+        return  true;
+    }
+
+    /**
+     * calculates the weighted average score of a student
+      * @return the weighted average
+     */
+    public int[] calcStudentsAverage() {
+        int[] avg = new int[registeredStudents.size()];
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            double weightedSum = 0.0;
+            for (Assignment assignment : assignments) {
+                if (assignment != null && assignment.scores != null && i < assignment.scores.size()) {
+                    Integer score = assignment.scores.get(i);
+                    if (score != null) {
+                        weightedSum += score * (assignment.weight / 100);
+                    }
+                }
+            }
+
+            avg[i] = (int) Math.round(weightedSum);
+        }
+
+        return  avg;
+    }
+
+    /**
+     * generates random scores for each assignment and student, and calculates the final score for each student.
+     */
+    public void generateScores() {
+        for (Assignment assignment : assignments) {
+            if (assignment != null) {
+                assignment.generateRandomScore();
+            }
+        }
+
+        int[] gradedAverages = calcStudentsAverage();
+        finalScores.clear();
+        for (int avg : gradedAverages) {
+            finalScores.add(avg);
+        }
+    }
 }
