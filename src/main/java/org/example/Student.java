@@ -21,7 +21,7 @@ public class Student {
         MALE, FEMALE
     }
 
-    public Student(String studentId, String studentName, Gender gender, Address address, Department department, ArrayList<Course> registeredCourses) {
+    public Student(String studentName, Gender gender, Address address, Department department, ArrayList<Course> registeredCourses) {
         this.studentId = String.format("S%06d", nextId++);
         this.studentName = Util.toTitleCase(studentName);
         this.gender = gender;

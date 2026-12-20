@@ -53,6 +53,10 @@ public class Course {
                 registeredStudents = new ArrayList<>();
             }
 
+            if (assignments == null) {
+                assignments = new ArrayList<>();
+            }
+
             if (finalScores == null) {
                 finalScores = new ArrayList<>();
             }
@@ -60,7 +64,11 @@ public class Course {
 
         registeredStudents.add(student);
         for (Assignment assignment : assignments) {
-            if (assignment != null && assignment.scores != null) {
+            if (assignment != null) {
+                if (assignment.scores == null) {
+                    assignment.scores = new ArrayList<>();
+                }
+
                 assignment.scores.add(null);
             }
         }
@@ -81,11 +89,16 @@ public class Course {
         }
 
         Assignment assignment = new Assignment();
-        assignment.weight = weight;
         assignment.assignmentName = assignmentName;
-        for (int i = 0; i < registeredStudents.size(); i++) {
-            if (assignment.scores != null) {
-                assignment.scores.add(null);
+        assignment.weight = weight;
+
+        if (assignment.scores == null) {
+            assignment.scores = new ArrayList<>();
+        }
+
+        if (registeredStudents != null) {
+            for (int i = 0; i < registeredStudents.size(); i++) {
+                    assignment.scores.add(null);
             }
         }
 
@@ -110,7 +123,7 @@ public class Course {
                     if (assignment != null && assignment.scores != null && i < assignment.scores.size()) {
                         Integer score = assignment.scores.get(i);
                         if (score != null) {
-                            weightedSum += score * (assignment.weight / 100);
+                            weightedSum += score * (assignment.weight / 100.0);
                         }
                     }
                 }
