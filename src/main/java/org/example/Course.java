@@ -18,16 +18,6 @@ public class Course {
     private ArrayList<Integer> finalScores;
     private  static  int nextId;
 
-    public Course(String courseName, double credits, Department department) {
-        String deptId = (department != null && department.getDepartmentId() != null) ? department.getDepartmentId() : "D00";
-        this.courseId = String.format("C-%s-%02d", deptId, nextId++);
-        this.courseName = Util.toTitleCase(courseName);
-        this.credits = credits;
-        this.department = department;
-        this.assignments = new ArrayList<>();
-        this.registeredStudents = new ArrayList<>();
-    }
-
     /**
      * checks if the sum of weights of all assignment of that course equals 100%
      * @return a boolean value either true or false depending on the weight of assignments equal 100%
@@ -54,8 +44,18 @@ public class Course {
      * @return a boolean value to see if the student can register in the course
      */
     public boolean registerStudent(Student student) {
-        if (student == null || registeredStudents.contains(student)) {
+        if (student == null) {
             return false;
+        } else if (registeredStudents != null && registeredStudents.contains(student)) {
+            return false;
+        } else {
+            if (registeredStudents == null) {
+                registeredStudents = new ArrayList<>();
+            }
+
+            if (finalScores == null) {
+                finalScores = new ArrayList<>();
+            }
         }
 
         registeredStudents.add(student);
@@ -76,6 +76,10 @@ public class Course {
      * @return true
      */
     public boolean addAssignment(String assignmentName, double weight) {
+        if (assignments == null) {
+            assignments = new ArrayList<>();
+        }
+
         Assignment assignment = new Assignment();
         assignment.weight = weight;
         assignment.assignmentName = assignmentName;
@@ -94,14 +98,20 @@ public class Course {
       * @return the weighted average
      */
     public int[] calcStudentsAverage() {
+        if (registeredStudents == null) {
+            return new int[0];
+        }
+
         int[] avg = new int[registeredStudents.size()];
         for (int i = 0; i < registeredStudents.size(); i++) {
             double weightedSum = 0.0;
-            for (Assignment assignment : assignments) {
-                if (assignment != null && assignment.scores != null && i < assignment.scores.size()) {
-                    Integer score = assignment.scores.get(i);
-                    if (score != null) {
-                        weightedSum += score * (assignment.weight / 100);
+            if (assignments != null) {
+                for (Assignment assignment : assignments) {
+                    if (assignment != null && assignment.scores != null && i < assignment.scores.size()) {
+                        Integer score = assignment.scores.get(i);
+                        if (score != null) {
+                            weightedSum += score * (assignment.weight / 100);
+                        }
                     }
                 }
             }
@@ -116,16 +126,117 @@ public class Course {
      * generates random scores for each assignment and student, and calculates the final score for each student.
      */
     public void generateScores() {
-        for (Assignment assignment : assignments) {
-            if (assignment != null) {
-                assignment.generateRandomScore();
+        if (assignments != null) {
+            for (Assignment assignment : assignments) {
+                if (assignment != null) {
+                    assignment.generateRandomScore();
+                }
             }
         }
 
         int[] gradedAverages = calcStudentsAverage();
+        if (finalScores == null) {
+            finalScores = new ArrayList<>();
+        }
         finalScores.clear();
         for (int avg : gradedAverages) {
             finalScores.add(avg);
         }
+    }
+
+    /**
+     * displays the scores of a course in a table,
+     * with the assignment averages and student weighted average (helper methods might be required)
+     */
+    public void displayScores() {
+        String deptId = (department != null && department.getDepartmentId() != null)
+                ? department.getDepartmentId()
+                : "D00";
+        String idToShow = (courseId != null)
+                ? courseId
+                : String.format("C-%s-%02d", deptId, nextId);
+
+        System.out.printf("Course: %s (%s)%n", courseName, idToShow);
+
+        System.out.printf("%-22s", "");
+        if (assignments != null) {
+            for (Assignment assignment : assignments) {
+                System.out.printf("%15s", assignment != null ? assignment.assignmentName : "");
+            }
+        }
+        System.out.printf("%15s%n", "Final Score");
+
+        if (registeredStudents != null) {
+            for (int i = 0; i < registeredStudents.size(); i++) {
+                Student student = registeredStudents.get(i);
+                System.out.printf("%-22s", student != null ? student.getStudentName() : "");
+
+                if (assignments != null) {
+                    for (Assignment assignment : assignments) {
+                        Integer score = (assignment != null && assignment.scores != null && i < assignment.scores.size())
+                                ? assignment.scores.get(i)
+                                : null;
+                        System.out.printf("%15s", score != null ? score : "-");
+                    }
+                }
+
+                Integer finalScore = (finalScores != null && i < finalScores.size()) ? finalScores.get(i) : null;
+                System.out.printf("%15s%n", finalScore != null ? finalScore : "-");
+            }
+        }
+
+        System.out.printf("%-22s", "Average");
+        if (assignments != null) {
+            for (Assignment assignment : assignments) {
+                int avg = (assignment != null) ? (int) Math.round(assignment.calcAssignmentAvg()) : 0;
+                System.out.printf("%15d", avg);
+            }
+        }
+        System.out.println();
+    }
+
+    public String toSimplifiedString() {
+        String deptName = (department != null && department.getDepartmentName() != null)
+                ? department.getDepartmentName()
+                : "";
+        return String.format("Course{courseId='%s', courseName='%s', credits=%.1f, departmentName='%s'}",
+                courseId, courseName, credits, deptName);
+    }
+
+    @Override
+    public String toString() {
+        String deptName = (department != null && department.getDepartmentName() != null)
+                ? department.getDepartmentName()
+                : "";
+
+        StringBuilder studentsSb = new StringBuilder("[");
+        if (registeredStudents != null) {
+            for (int i = 0; i < registeredStudents.size(); i++) {
+                Student st = registeredStudents.get(i);
+                if (i > 0) {
+                    studentsSb.append(", ");
+                }
+                if (st != null) {
+                    String stDept = (st.getDepartment() != null && st.getDepartment().getDepartmentName() != null)
+                            ? st.getDepartment().getDepartmentName()
+                            : "";
+                    studentsSb.append("{studentId='").append(st.getStudentId())
+                            .append("', studentName='").append(st.getStudentName())
+                            .append("', departmentName='").append(stDept)
+                            .append("'}");
+                }
+            }
+        }
+        studentsSb.append("]");
+
+        return "Course{" +
+                "courseId='" + courseId + '\'' +
+                ", courseName='" + courseName + '\'' +
+                ", credits=" + credits +
+                ", departmentName='" + deptName + '\'' +
+                ", assignments=" + assignments +
+                ", registeredStudents=" + studentsSb +
+                ", weightValid=" + isAssignmentWeightValid() +
+                '}';
     }
 }
