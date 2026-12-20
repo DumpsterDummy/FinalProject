@@ -1,4 +1,8 @@
 package org.example;
+/**
+ * @author Caydhen Dumay
+ * Util class
+ */
 
 public class Util {
     /**

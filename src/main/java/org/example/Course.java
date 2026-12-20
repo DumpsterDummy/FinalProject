@@ -1,4 +1,8 @@
 package org.example;
+/**
+ * @author Caydhen Dumay
+ * Course class
+ */
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -46,34 +50,44 @@ public class Course {
     public boolean registerStudent(Student student) {
         if (student == null) {
             return false;
-        } else if (registeredStudents != null && registeredStudents.contains(student)) {
+        }
+
+        if (registeredStudents == null) {
+            registeredStudents = new ArrayList<>();
+        }
+
+        if (registeredStudents.contains(student)) {
             return false;
-        } else {
-            if (registeredStudents == null) {
-                registeredStudents = new ArrayList<>();
-            }
-
-            if (assignments == null) {
-                assignments = new ArrayList<>();
-            }
-
-            if (finalScores == null) {
-                finalScores = new ArrayList<>();
-            }
         }
 
         registeredStudents.add(student);
-        for (Assignment assignment : assignments) {
-            if (assignment != null) {
-                if (assignment.scores == null) {
-                    assignment.scores = new ArrayList<>();
-                }
 
-                assignment.scores.add(null);
-            }
+        if (finalScores == null) {
+            finalScores = new ArrayList<>();
         }
 
         finalScores.add(null);
+
+        if (assignments != null) {
+            for (Assignment assignment : assignments) {
+                if (assignment != null) {
+                    if (assignment.scores == null) {
+                        assignment.scores = new ArrayList<>();
+                    }
+
+                    assignment.scores.add(null);
+                }
+            }
+        }
+
+        if (student.getRegisteredCourses() == null) {
+            student.setRegisteredCourses(new ArrayList<>());
+        }
+
+        if (!student.getRegisteredCourses().contains(this)) {
+            student.getRegisteredCourses().add(this);
+        }
+
         return true;
     }
 

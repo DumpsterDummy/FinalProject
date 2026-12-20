@@ -1,4 +1,8 @@
 package org.example;
+/**
+ * @author Caydhen Dumay
+ * Student class
+ */
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -39,15 +43,44 @@ public class Student {
      * @return a boolean value which depends on if the student can register in the course
      */
     public boolean registerCourse(Course course) {
-        if (course == null || registeredCourses.contains(course)) {
+        if (course == null) {
+            return false;
+        }
+
+        if (registeredCourses == null) {
+            registeredCourses = new ArrayList<>();
+        }
+
+        if (registeredCourses.contains(course)) {
             return false;
         }
 
         registeredCourses.add(course);
-        course.getRegisteredStudents().add(this);
 
-        for (Assignment assignment : course.getAssignments()) {
-            assignment.scores.add(null);
+        if (course.getRegisteredStudents() == null) {
+            course.setRegisteredStudents(new ArrayList<>());
+        }
+
+        if (!course.getRegisteredStudents().contains(this)) {
+            course.getRegisteredStudents().add(this);
+        }
+
+        if (course.getFinalScores() == null) {
+            course.setFinalScores(new ArrayList<>());
+        }
+
+        course.getFinalScores().add(null);
+
+        if (course.getAssignments() != null) {
+            for (Assignment assignment : course.getAssignments()) {
+                if (assignment != null) {
+                    if (assignment.scores == null) {
+                        assignment.scores = new ArrayList<>();
+                    }
+
+                    assignment.scores.add(null);
+                }
+            }
         }
 
         return true;

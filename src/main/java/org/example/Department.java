@@ -1,4 +1,8 @@
 package org.example;
+/**
+ * @author Caydhen Dumay
+ * Department class
+ */
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

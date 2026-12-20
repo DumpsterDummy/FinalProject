@@ -1,4 +1,8 @@
 package org.example;
+/**
+ * @author Caydhen Dumay
+ * Assignment class
+ */
 
 import java.util.ArrayList;
 import java.util.List;
