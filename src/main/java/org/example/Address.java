@@ -21,7 +21,7 @@ public class Address {
     private String postalCode;
 
     public enum Province {
-        AB, BC, MB, NB, NL, NS, ON, PE, QC, SK, NT, NU,YT
+        AB, BC, MB, NB, NL, NS, ON, PE, QC, SK, NT, NU, YT
     }
 
     /**

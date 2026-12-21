@@ -20,7 +20,7 @@ public class Course {
     private ArrayList<Assignment> assignments;
     private ArrayList<Student> registeredStudents;
     private ArrayList<Integer> finalScores;
-    private  static  int nextId;
+    private  static  int nextId = 1;
 
     /**
      * checks if the sum of weights of all assignment of that course equals 100%
